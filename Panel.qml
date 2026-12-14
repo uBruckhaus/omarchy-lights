@@ -233,9 +233,31 @@ Panel {
   property bool helpOpen: false
   property bool aiOpen: false
 
-  // New schedule builder state
+  // New / Edit schedule builder state
   property bool showNewSchedule: false
+  property string schedEditId: ""              // non-empty when editing an existing schedule
+  property string schedEditSource: ""          // "bridge" | "local" of the schedule being edited
+  property bool schedEditEnabled: true
+  readonly property string activeScheduleMode: root.schedEditId !== "" && root.schedEditSource !== "" ? root.schedEditSource : root.scheduleModeSetting
   property string schedTargetKey: ""           // "<kind>:<id>"
+  function openEditSchedule(sched) {
+    if (!sched || !sched.id) return
+    root.schedEditId = String(sched.id)
+    root.schedEditSource = String(sched.source || "")
+    root.schedEditEnabled = sched.enabled !== false
+    schedNameField.text = String(sched.name || "")
+    root.schedTargetKey = String(sched.target_kind || "room") + ":" + String(sched.target_id || "")
+    root.schedTrigger = String(sched.trigger_kind || "time")
+    schedTimeField.text = String(sched.time || "07:00")
+    root.schedOffsetMin = Number(sched.offset_min || 0)
+    root.schedDays = (sched.days && sched.days.length) ? sched.days.slice() : []
+    root.schedAction = String(sched.action || "on")
+    root.schedSceneId = String(sched.scene_id || "")
+    root.schedBri = (sched.bri !== null && sched.bri !== undefined) ? Math.max(1, Math.min(100, Number(sched.bri))) : 80
+    root.schedFadeMin = Number(sched.fade_min || 0)
+    root.confirmDeleteSchedule = ""
+    root.showNewSchedule = true
+  }
   function validOptionValue(options, current, fallbackIndex) {
     if (!options || options.length === 0) return ""
     for (var i = 0; i < options.length; i++) if (options[i].value === current) return current
@@ -3867,8 +3889,14 @@ Panel {
                     verticalPadding: Style.space(3)
                     onClicked: {
                       root.showNewSchedule = !root.showNewSchedule
-                      if (root.showNewSchedule && !root.schedTargetKey && root.scheduleTargetOptions.length > 0)
+                      root.schedEditId = ""
+                      root.schedEditSource = ""
+                      root.schedEditEnabled = true
+                      if (!root.showNewSchedule) {
+                        schedNameField.clear()
+                      } else if (!root.schedTargetKey && root.scheduleTargetOptions.length > 0) {
                         root.schedTargetKey = root.scheduleTargetOptions[0].value
+                      }
                     }
                   }
                 }
@@ -3962,7 +3990,7 @@ Panel {
                             text: root.t(modelData.key)
                             bordered: true
                             selected: root.schedTrigger === modelData.id
-                            enabled: modelData.id === "time" || root.scheduleModeSetting !== "local"
+                            enabled: modelData.id === "time" || root.activeScheduleMode !== "local"
                             accent: root.accentColor
                             foreground: root.fg
                             fontFamily: root.font
@@ -3976,7 +4004,7 @@ Panel {
                     }
 
                     Text {
-                      visible: root.scheduleModeSetting === "local"
+                      visible: root.activeScheduleMode === "local"
                       width: parent.width
                       wrapMode: Text.WordWrap
                       textFormat: Text.PlainText
@@ -3988,7 +4016,7 @@ Panel {
 
                     // Time input OR Solar offset stepper
                     Row {
-                      visible: root.schedTrigger === "time" || root.scheduleModeSetting === "local"
+                      visible: root.schedTrigger === "time" || root.activeScheduleMode === "local"
                       width: parent.width
                       spacing: Style.space(8)
                       Text {
@@ -4014,7 +4042,7 @@ Panel {
                     }
 
                     Row {
-                      visible: root.schedTrigger !== "time" && root.scheduleModeSetting !== "local"
+                      visible: root.schedTrigger !== "time" && root.activeScheduleMode !== "local"
                       width: parent.width
                       spacing: Style.space(8)
                       Text {
@@ -4251,7 +4279,7 @@ Panel {
                       spacing: Style.space(8)
                       Button {
                         radius: root.corners.control
-                        text: root.t("createSchedule")
+                        text: root.schedEditId !== "" ? root.t("editDevice") : root.t("createSchedule")
                         iconText: "󰄬"
                         bordered: true
                         foreground: root.fg
@@ -4261,7 +4289,7 @@ Panel {
                           var tkey = root.validOptionValue(root.scheduleTargetOptions, root.schedTargetKey, 0)
                           if (!tkey) return false
                           if (root.schedAction === "scene" && !root.validOptionValue(root.scheduleSceneOptions, root.schedSceneId, 0)) return false
-                          var trig = root.scheduleModeSetting === "local" ? "time" : root.schedTrigger
+                          var trig = root.activeScheduleMode === "local" ? "time" : root.schedTrigger
                           if (trig === "time" && !root.validHHMM(schedTimeField.text)) return false
                           return true
                         }
@@ -4271,11 +4299,11 @@ Panel {
                           if (idx < 0) return
                           var tkind = tkey.slice(0, idx)
                           var tid = tkey.slice(idx + 1)
-                          var trig = root.scheduleModeSetting === "local" ? "time" : root.schedTrigger
+                          var trig = root.activeScheduleMode === "local" ? "time" : root.schedTrigger
                           var sid = root.schedAction === "scene" ? root.validOptionValue(root.scheduleSceneOptions, root.schedSceneId, 0) : ""
-                          root.send({
-                            cmd: "schedule_create",
-                            source: root.scheduleModeSetting,
+                          var payload = {
+                            cmd: root.schedEditId !== "" ? "schedule_update" : "schedule_create",
+                            source: root.activeScheduleMode,
                             name: schedNameField.text.trim() || root.t("schedulesHeader"),
                             target_kind: tkind,
                             target_id: tid,
@@ -4286,10 +4314,18 @@ Panel {
                             action: root.schedAction,
                             scene_id: sid,
                             bri: root.schedAction === "on" ? root.schedBri : null,
-                            fade_min: root.schedFadeMin,
-                            enabled: true
-                          })
+                            fade_min: root.schedFadeMin
+                          }
+                          if (root.schedEditId !== "") {
+                            payload.id = root.schedEditId
+                          } else {
+                            payload.enabled = true
+                          }
+                          root.send(payload)
                           schedNameField.clear()
+                          root.schedEditId = ""
+                          root.schedEditSource = ""
+                          root.schedEditEnabled = true
                           root.schedSceneId = ""
                           root.schedDays = []
                           root.showNewSchedule = false
@@ -4382,7 +4418,7 @@ Panel {
 
                       ToggleSwitch {
                         id: schedSwitch
-                        anchors.right: schedDelBtn.left
+                        anchors.right: schedEditBtn.left
                         anchors.rightMargin: Style.space(6)
                         anchors.verticalCenter: parent.verticalCenter
                         cursorRing: false
@@ -4392,6 +4428,22 @@ Panel {
                         foreground: root.fg
                         accent: root.accentColor
                         onToggled: root.send({ cmd: "schedule_toggle", id: schedCard.sched.id, enabled: !schedCard.isOn })
+                      }
+
+                      Button {
+                        id: schedEditBtn
+                        radius: root.corners.control
+                        anchors.right: schedDelBtn.left
+                        anchors.rightMargin: Style.space(4)
+                        anchors.verticalCenter: parent.verticalCenter
+                        iconText: "󰏫"
+                        iconSize: Style.font.caption
+                        horizontalPadding: Style.space(4)
+                        verticalPadding: Style.space(2)
+                        foreground: root.dim
+                        fontFamily: root.font
+                        tooltipText: root.t("editDevice")
+                        onClicked: root.openEditSchedule(schedCard.sched)
                       }
 
                       Button {
