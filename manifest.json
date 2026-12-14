@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "ubruckhaus.lights",
-  "name": "Lights",
+  "name": "Hue Lights",
   "version": "1.0.2",
   "author": "uBruckhaus",
   "description": "Local smart lights from your bar: Philips Hue, Home Assistant, WLED, WiZ, LIFX, Govee, Nanoleaf, Shelly & IKEA DIRIGERA. Floorplan Studio with polygon rooms, floors and a lighting planner, scenes, colors, Light Themes, schedules, rules and Audio Synth. No cloud.",
@@ -12,7 +12,7 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "Lights",
+    "displayName": "Hue Lights",
     "description": "Smart lights from Hue, Home Assistant, WLED, WiZ, LIFX, Govee, Nanoleaf, Shelly and IKEA",
     "category": "System",
     "defaultSection": "right",

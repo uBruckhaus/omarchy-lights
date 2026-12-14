@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local-first natural-language Ask AI engine for the Lights Omarchy plugin.
+"""Local-first natural-language Ask AI engine for the Hue Lights Omarchy plugin.
 
 Zero external dependencies (Python 3 standard library only). Works 100% offline
 out-of-the-box for English and German commands (lights, rooms, scenes, themes,

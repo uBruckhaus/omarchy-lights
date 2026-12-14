@@ -197,9 +197,9 @@ Ui.BarWidget {
   readonly property string scriptDir: Qt.resolvedUrl("scripts").toString().replace(/^file:\/\//, "")
 
   readonly property string summary: {
-    if (stats.phase === "unpaired" || stats.phase === "pairing") return "Lights\n" + t("tipUnpaired")
-    if (stats.phase === "error") return "Lights\n" + (errorText() || t("tipUnreachable"))
-    var lines = ["Lights · " + t("ofOn", [onCount, lightCount])]
+    if (stats.phase === "unpaired" || stats.phase === "pairing") return "Hue Lights\n" + t("tipUnpaired")
+    if (stats.phase === "error") return "Hue Lights\n" + (errorText() || t("tipUnreachable"))
+    var lines = ["Hue Lights · " + t("ofOn", [onCount, lightCount])]
     var rooms = stats.rooms || []
     for (var i = 0; i < rooms.length; i++) {
       if (rooms[i].kind === "room" || rooms[i].kind === "other")

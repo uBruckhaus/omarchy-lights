@@ -1106,12 +1106,12 @@ Panel {
       if (open && !root.panelCard) root.panelCard = root.findCard()
     }
 
-    // F12: a screenshot of this panel into ~/Pictures/Lights, then an optional note
+    // F12: a screenshot of this panel into ~/Pictures/Hue Lights, then an optional note
     PanelShot {
       id: shot
       anchors.fill: parent
       pluginId: "ubruckhaus.lights"
-      folderName: "Lights"
+      folderName: "Hue Lights"
       active: root.screenshotKey
       panelOpen: root.opened
       returnFocus: keyCatcher
@@ -1218,7 +1218,7 @@ Panel {
             PanelHero {
               foreground: root.fg
               fontFamily: root.font
-              title: "Lights"
+              title: "Hue Lights"
               meta: root.paired
                 ? (root.bridge.name || "Hue Bridge") + (root.bridge.ip ? " · " + root.bridge.ip : "")
                 : root.t("noBridge")
@@ -2241,7 +2241,7 @@ Panel {
                   x: root.settingsLabelWidth + Style.space(10)
                   width: parent.width - x
                   textFormat: Text.PlainText
-                  text: root.t("shotKeyHint", ["Lights"])
+                  text: root.t("shotKeyHint", ["Hue Lights"])
                   wrapMode: Text.WordWrap
                   color: root.dim
                   font.family: root.font

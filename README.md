@@ -1,8 +1,8 @@
-# Lights
+# Hue Lights
 
 Control your smart lights from the Omarchy bar — **Philips Hue**, **Home Assistant**, **WLED**, **WiZ**, **LIFX**, **Govee LAN**, **Nanoleaf**, **Shelly**, and **IKEA DIRIGERA**, side by side, straight over your local network with no cloud account. Design your home in **Floorplan Studio v2** with polygon rooms, several floors, a starter gallery and a Future Lighting Planner, and keep rooms, scenes, colors, effects, Light Themes, schedules, linked-light rules and the audio-reactive Synth in one panel.
 
-![Lights: rooms, Floorplan Studio Plan mode, lighting plan and other brands](preview.png)
+![Hue Lights: rooms, Floorplan Studio Plan mode, lighting plan and other brands](preview.png)
 
 ## Highlights
 
@@ -44,7 +44,7 @@ The settings page closes with **← Back**, Backspace, or Esc.
 While the panel is open, **F12** (without Ctrl, Shift, Alt or Super) saves a picture of the panel, for telling what is wrong with it:
 
 - **Only on F12.** Nothing is captured at any other time, and only the panel itself (`grabToImage`). No screen capture tool runs, nothing else on the screen is in it, and nothing is uploaded or sent anywhere.
-- **Where:** `~/Pictures/Lights/lights-<date>-<time>.png` (or the pictures folder from `~/.config/user-dirs.dirs`). An optional note (up to 4000 characters) can be saved next to it as `.txt`.
+- **Where:** `~/Pictures/Hue Lights/hue-lights-<date>-<time>.png` (or the pictures folder from `~/.config/user-dirs.dirs`). An optional note (up to 4000 characters) can be saved next to it as `.txt`.
 - **Private files:** Folder `0700` (verified real directory owned by you), new `0600` files created atomically via `shot_save.py` (fixed argv, never a shell) from `$XDG_RUNTIME_DIR/ubruckhaus.lights-shot/`.
 - **Off:** Switch **F12 saves a screenshot** off on the settings page.
 
@@ -59,9 +59,9 @@ omarchy plugin add https://github.com/uBruckhaus/omarchy-lights
 omarchy plugin enable ubruckhaus.lights
 ```
 
-### Coming from Hue Lights
+### Coming from the retired `ubruckhaus.hue-lights` ID
 
-Lights is the successor of the Hue Lights plugin (`ubruckhaus.hue-lights`). It keeps its data in its own folder, `~/.config/omarchy/lights/`, and does not read the old `~/.config/omarchy/hue-lights/`, so pair the bridge once more after switching (30 seconds) and remove the old widget from the bar.
+`ubruckhaus.lights` is the successor of the retired `ubruckhaus.hue-lights` plugin ID. It keeps its data in its own folder, `~/.config/omarchy/lights/`, and does not read the old `~/.config/omarchy/hue-lights/`, so pair the bridge once more after switching (30 seconds) and remove the old widget from the bar.
 
 ## Pairing
 
@@ -91,7 +91,7 @@ omarchy plugin disable ubruckhaus.lights
 omarchy plugin remove ubruckhaus.lights
 ```
 
-The plugin creates no services. Outside its folder it stores `~/.config/omarchy/lights/` (bridge pairing, extra devices, themes, rules, local schedules) and `~/.cache/ubruckhaus.lights/` (Information page cache); F12 screenshots stay in `~/Pictures/Lights/`. **Unpair** (gear ⚙ → Bridge) deletes `config.json` (or remove `~/.config/omarchy/lights/` entirely). To revoke the key on the bridge as well, remove `omarchy_hue_lights` in the Hue app under *Settings → Apps*.
+The plugin creates no services. Outside its folder it stores `~/.config/omarchy/lights/` (bridge pairing, extra devices, themes, rules, local schedules) and `~/.cache/ubruckhaus.lights/` (Information page cache); F12 screenshots stay in `~/Pictures/Hue Lights/`. **Unpair** (gear ⚙ → Bridge) deletes `config.json` (or remove `~/.config/omarchy/lights/` entirely). To revoke the key on the bridge as well, remove `omarchy_hue_lights` in the Hue app under *Settings → Apps*.
 
 ## Development
 

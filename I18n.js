@@ -627,7 +627,7 @@ var STRINGS = {
       "helpSkinsStep1": "Click the gear icon in the top-right corner to open Settings.",
       "helpSkinsStep2": "Pick one of 6 visual skins (Native, Synthwave, Cozy, Terminal, Disco, Zen), a bar icon style, and corner roundness.",
       "helpSkinsStep3": "Drag the bottom-right corner handle of the popup anytime to resize it — your size is remembered.",
-      "helpSkinsTip": "Press F12 anytime to save a crisp screenshot to ~/Pictures/Lights, or Esc / Backspace to step back.",
+      "helpSkinsTip": "Press F12 anytime to save a crisp screenshot to ~/Pictures/Hue Lights, or Esc / Backspace to step back.",
       "helpAskAiStep1": "Open Settings and turn on Ask AI (Optional) — it stays completely off until you enable it.",
       "helpAskAiStep2": "Click the ✦ button in the header and type a plain-language request like “Dim Living Room to 40%” or tap an example chip.",
       "helpAskAiStep3": "Review the live response and executed actions — works offline with the built-in parser or optional local Ollama.",
@@ -1204,7 +1204,7 @@ var STRINGS = {
       "helpSkinsStep1": "Klicke oben rechts auf das Zahnrad-Symbol, um die Einstellungen zu öffnen.",
       "helpSkinsStep2": "Wähle einen von 6 Skins (Nativ, Synthwave, Gemütlich, Terminal, Disco, Zen), ein Leistensymbol und die Eckenrundung.",
       "helpSkinsStep3": "Ziehe unten rechts am Griff des Popups, um die Größe anzupassen — sie wird automatisch gespeichert.",
-      "helpSkinsTip": "Drücke jederzeit F12 für ein Bildschirmfoto in ~/Pictures/Lights oder Esc / Rücktaste zum Zurückgehen.",
+      "helpSkinsTip": "Drücke jederzeit F12 für ein Bildschirmfoto in ~/Pictures/Hue Lights oder Esc / Rücktaste zum Zurückgehen.",
       "helpAskAiStep1": "Öffne die Einstellungen und aktiviere KI fragen (Optional) — standardmäßig ist es komplett aus.",
       "helpAskAiStep2": "Klicke oben auf ✦ und gib z. B. „Wohnzimmer auf 40% dimmen“ ein oder tippe auf ein Beispiel.",
       "helpAskAiStep3": "Prüfe Antwort und ausgeführte Aktionen — läuft lokal mit eingebautem Parser oder optional lokalem Ollama.",
@@ -1781,7 +1781,7 @@ var STRINGS = {
       "helpSkinsStep1": "Cliquez sur l'icône d'engrenage en haut à droite pour ouvrir les Paramètres.",
       "helpSkinsStep2": "Choisissez parmi 6 thèmes visuels (Natif, Synthwave, Cosy, Terminal, Disco, Zen), une icône de barre et l'arrondi.",
       "helpSkinsStep3": "Faites glisser le coin inférieur droit du panneau pour le redimensionner — votre taille est mémorisée.",
-      "helpSkinsTip": "Appuyez sur F12 pour enregistrer une capture dans ~/Pictures/Lights, ou Échap / Retour arrière pour revenir.",
+      "helpSkinsTip": "Appuyez sur F12 pour enregistrer une capture dans ~/Pictures/Hue Lights, ou Échap / Retour arrière pour revenir.",
       "helpAskAiStep1": "Ouvrez les Paramètres et activez Demander à l'IA (Optionnel) — désactivé par défaut.",
       "helpAskAiStep2": "Cliquez sur ✦ dans l'en-tête et tapez une demande simple comme « Baisse le salon à 40 % » ou cliquez un exemple.",
       "helpAskAiStep3": "Consultez la réponse et les actions effectuées — fonctionne hors ligne avec l'analyseur local ou Ollama local.",
@@ -2358,7 +2358,7 @@ var STRINGS = {
       "helpSkinsStep1": "Pulsa el icono de engranaje arriba a la derecha para abrir Ajustes.",
       "helpSkinsStep2": "Elige uno de los 6 temas visuales (Nativo, Synthwave, Acogedor, Terminal, Disco, Zen), icono de barra y esquinas.",
       "helpSkinsStep3": "Arrastra la esquina inferior derecha del panel cuando quieras redimensionarlo — se guarda tu tamaño.",
-      "helpSkinsTip": "Pulsa F12 en cualquier momento para guardar una captura en ~/Pictures/Lights, o Esc / Retroceso para volver.",
+      "helpSkinsTip": "Pulsa F12 en cualquier momento para guardar una captura en ~/Pictures/Hue Lights, o Esc / Retroceso para volver.",
       "helpAskAiStep1": "Abre Ajustes y activa Preguntar a la IA (Opcional) — permanece apagado hasta que lo actives.",
       "helpAskAiStep2": "Pulsa el botón ✦ en la cabecera y escribe una orden natural como «Atenuar Salón al 40 %» o toca un ejemplo.",
       "helpAskAiStep3": "Revisa la respuesta en vivo y las acciones ejecutadas — funciona sin conexión con el analizador local u Ollama local.",
@@ -2935,7 +2935,7 @@ var STRINGS = {
       "helpSkinsStep1": "Fai clic sull'icona ingranaggio in alto a destra per aprire le Impostazioni.",
       "helpSkinsStep2": "Scegli uno dei 6 temi visivi (Nativo, Synthwave, Accogliente, Terminale, Disco, Zen), icona barra e angoli.",
       "helpSkinsStep3": "Trascina l'angolo in basso a destra del pannello per ridimensionarlo — le dimensioni vengono ricordate.",
-      "helpSkinsTip": "Premi F12 in qualsiasi momento per salvare uno screenshot in ~/Pictures/Lights, o Esc / Backspace per tornare indietro.",
+      "helpSkinsTip": "Premi F12 in qualsiasi momento per salvare uno screenshot in ~/Pictures/Hue Lights, o Esc / Backspace per tornare indietro.",
       "helpAskAiStep1": "Apri Impostazioni e attiva Chiedi all'IA (Opzionale) — resta spento finché non lo abiliti.",
       "helpAskAiStep2": "Fai clic sul pulsante ✦ nell'intestazione e scrivi una richiesta semplice come «Abbassa Soggiorno al 40%» o tocca un esempio.",
       "helpAskAiStep3": "Controlla la risposta e le azioni eseguite — funziona offline con il parser locale o Ollama locale.",
@@ -3512,7 +3512,7 @@ var STRINGS = {
       "helpSkinsStep1": "Clique no ícone de engrenagem no canto superior direito para abrir Configurações.",
       "helpSkinsStep2": "Escolha um dos 6 temas visuais (Nativo, Synthwave, Aconchegante, Terminal, Disco, Zen), ícone da barra e cantos.",
       "helpSkinsStep3": "Arraste o canto inferior direito do painel para redimensionar — o tamanho fica salvo.",
-      "helpSkinsTip": "Pressione F12 a qualquer momento para salvar uma captura em ~/Pictures/Lights, ou Esc / Backspace para voltar.",
+      "helpSkinsTip": "Pressione F12 a qualquer momento para salvar uma captura em ~/Pictures/Hue Lights, ou Esc / Backspace para voltar.",
       "helpAskAiStep1": "Abra Configurações e ative Perguntar à IA (Opcional) — fica desativado até você ligar.",
       "helpAskAiStep2": "Clique no botão ✦ no topo e digite um pedido como “Diminuir Sala para 40%” ou toque em um exemplo.",
       "helpAskAiStep3": "Veja a resposta ao vivo e as ações executadas — funciona offline com o analisador local ou Ollama local.",
@@ -4089,7 +4089,7 @@ var STRINGS = {
       "helpSkinsStep1": "Klik rechtsboven op het tandwiel om Instellingen te openen.",
       "helpSkinsStep2": "Kies uit 6 visuele skins (Standaard, Synthwave, Gezellig, Terminal, Disco, Zen), een balkicoon en hoekstijl.",
       "helpSkinsStep3": "Sleep de hoek rechtsonder om het paneel te vergroten of verkleinen — je formaat wordt onthouden.",
-      "helpSkinsTip": "Druk op F12 voor een schermafbeelding in ~/Pictures/Lights, of Esc / Backspace om terug te gaan.",
+      "helpSkinsTip": "Druk op F12 voor een schermafbeelding in ~/Pictures/Hue Lights, of Esc / Backspace om terug te gaan.",
       "helpAskAiStep1": "Open Instellingen en zet Vraag AI (Optioneel) aan — staat standaard helemaal uit.",
       "helpAskAiStep2": "Klik op ✦ in de kopbalk en typ iets als “Dim Woonkamer naar 40%” of klik op een voorbeeld.",
       "helpAskAiStep3": "Bekijk het antwoord en de uitgevoerde acties — werkt offline met de lokale parser of optioneel lokale Ollama.",
@@ -4667,7 +4667,7 @@ var STRINGS = {
       "helpSkinsStep1": "Kliknij ikonę koła zębatego w prawym górnym rogu, aby otworzyć Ustawienia.",
       "helpSkinsStep2": "Wybierz jeden z 6 motywów (Natywny, Synthwave, Przytulny, Terminal, Disco, Zen), ikonę paska i zaokrąglenie.",
       "helpSkinsStep3": "Przeciągnij prawy dolny róg panelu, aby zmienić jego rozmiar — ustawienie zostanie zapamiętane.",
-      "helpSkinsTip": "Naciśnij F12, aby zapisać zrzut ekranu do ~/Pictures/Lights, lub Esc / Backspace, aby wrócić.",
+      "helpSkinsTip": "Naciśnij F12, aby zapisać zrzut ekranu do ~/Pictures/Hue Lights, lub Esc / Backspace, aby wrócić.",
       "helpAskAiStep1": "Otwórz Ustawienia i włącz Zapytaj AI (Opcjonalne) — domyślnie jest całkowicie wyłączone.",
       "helpAskAiStep2": "Kliknij przycisk ✦ w nagłówku i wpisz np. „Przyciemnij Salon do 40%” lub wybierz gotowy przykład.",
       "helpAskAiStep3": "Sprawdź odpowiedź na żywo i wykonane akcje — działa lokalnie z wbudowanym parserem lub opcjonalnym Ollama.",
@@ -4705,5 +4705,5 @@ var STRINGS = {
   }
 }
 
-var MORE_PLUGINS = [{"id": "ubruckhaus.wlan-monitor", "name": "WLAN Monitor", "glyph": "󰐻", "key": "moreWlan"}, {"id": "ubruckhaus.theme-manager", "name": "Theme Manager", "glyph": "󰸌", "key": "moreTheme"}, {"id": "ubruckhaus.bluetooth-monitor", "name": "Bluetooth Monitor", "glyph": "󰂯", "key": "moreBluetooth"}, {"id": "ubruckhaus.llm-usage", "name": "LLM Monitor", "glyph": "󰘚", "key": "moreLlm"}, {"id": "ubruckhaus.ai-agents-map", "name": "AI Agents Map", "glyph": "󰚩", "key": "moreAgents"}, {"id": "ubruckhaus.simple-launcher-for-fools", "name": "App Manager", "glyph": "", "key": "moreApps"}, {"id": "ubruckhaus.maprisma-launcher", "name": "Maprisma Launcher", "glyph": "󱓞", "key": "moreMaprismaLauncher"}, {"id": "ubruckhaus.simple-tile", "name": "Workspace Presets", "glyph": "󰕮", "key": "moreWorkspaces"}, {"id": "ubruckhaus.lights", "name": "Lights", "glyph": "󰌵", "key": "moreHue"}, {"id": "ubruckhaus.video-trans", "name": "Video Trans", "glyph": "", "key": "moreVideo"}, {"id": "ubruckhaus.simple-reader", "name": "Screen Narrator", "glyph": "", "key": "moreNarrator"}, {"id": "ubruckhaus.simple-recipes", "name": "Simple Recipes", "glyph": "󰭼", "key": "moreRecipes"}, {"id": "ubruckhaus.my-plugins", "name": "My Plugins", "glyph": "󰐱", "key": "moreMyPlugins"}]
+var MORE_PLUGINS = [{"id": "ubruckhaus.wlan-monitor", "name": "WLAN Monitor", "glyph": "󰐻", "key": "moreWlan"}, {"id": "ubruckhaus.theme-manager", "name": "Theme Manager", "glyph": "󰸌", "key": "moreTheme"}, {"id": "ubruckhaus.bluetooth-monitor", "name": "Bluetooth Monitor", "glyph": "󰂯", "key": "moreBluetooth"}, {"id": "ubruckhaus.llm-usage", "name": "LLM Monitor", "glyph": "󰘚", "key": "moreLlm"}, {"id": "ubruckhaus.ai-agents-map", "name": "AI Agents Map", "glyph": "󰚩", "key": "moreAgents"}, {"id": "ubruckhaus.simple-launcher-for-fools", "name": "App Manager", "glyph": "", "key": "moreApps"}, {"id": "ubruckhaus.maprisma-launcher", "name": "Maprisma Launcher", "glyph": "󱓞", "key": "moreMaprismaLauncher"}, {"id": "ubruckhaus.simple-tile", "name": "Workspace Presets", "glyph": "󰕮", "key": "moreWorkspaces"}, {"id": "ubruckhaus.lights", "name": "Hue Lights", "glyph": "󰌵", "key": "moreHue"}, {"id": "ubruckhaus.video-trans", "name": "Video Trans", "glyph": "", "key": "moreVideo"}, {"id": "ubruckhaus.simple-reader", "name": "Screen Narrator", "glyph": "", "key": "moreNarrator"}, {"id": "ubruckhaus.simple-recipes", "name": "Simple Recipes", "glyph": "󰭼", "key": "moreRecipes"}, {"id": "ubruckhaus.my-plugins", "name": "My Plugins", "glyph": "󰐱", "key": "moreMyPlugins"}]
 function moreUrl(id) { return "https://plugins.omarchy.org/plugin.html?id={0}".replace("{0}", encodeURIComponent(id)) }

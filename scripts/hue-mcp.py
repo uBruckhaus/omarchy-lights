@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MCP (Model Context Protocol) JSON-RPC 2.0 stdio server for the Lights Omarchy plugin.
+"""MCP (Model Context Protocol) JSON-RPC 2.0 stdio server for the Hue Lights Omarchy plugin.
 
 Reuses scripts/hue-lights.py directly (zero external dependencies, Python 3 stdlib only).
 All bridge communication goes through Hue.api() / Hue.refresh() with pinned TLS.

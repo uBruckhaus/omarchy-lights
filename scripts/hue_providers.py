@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Multi-device local-first lighting providers for the Lights Omarchy plugin.
+"""Multi-device local-first lighting providers for the Hue Lights Omarchy plugin.
 
 Pure Python standard library only (zero external dependencies, Python 3.9+ compatible).
 Supports 8 additional local smart-lighting ecosystems alongside Philips Hue Bridge:
