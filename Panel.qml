@@ -249,10 +249,12 @@ Panel {
     root.schedTargetKey = String(sched.target_kind || "room") + ":" + String(sched.target_id || "")
     root.schedTrigger = String(sched.trigger_kind || "time")
     schedTimeField.text = String(sched.time || "07:00")
+    schedEndTimeField.text = String(sched.end_time || "")
     root.schedOffsetMin = Number(sched.offset_min || 0)
     root.schedDays = (sched.days && sched.days.length) ? sched.days.slice() : []
     root.schedAction = String(sched.action || "on")
     root.schedSceneId = String(sched.scene_id || "")
+    root.schedThemeId = String(sched.theme_id || "")
     root.schedBri = (sched.bri !== null && sched.bri !== undefined) ? Math.max(1, Math.min(100, Number(sched.bri))) : 80
     root.schedFadeMin = Number(sched.fade_min || 0)
     root.confirmDeleteSchedule = ""
@@ -267,8 +269,17 @@ Panel {
   property string schedTrigger: "time"         // time | sunrise | sunset
   property int schedOffsetMin: 0
   property var schedDays: []                   // subset of ["mon","tue","wed","thu","fri","sat","sun"]
-  property string schedAction: "on"            // on | off | scene
+  property string schedAction: "on"            // on | off | scene | theme
   property string schedSceneId: ""
+  property string schedThemeId: ""
+  readonly property var scheduleThemeOptions: {
+    var out = []
+    var ts = root.themes || []
+    for (var i = 0; i < ts.length; i++) {
+      if (ts[i] && ts[i].id) out.push({ label: String(ts[i].name || ts[i].id), value: String(ts[i].id) })
+    }
+    return out
+  }
   property int schedBri: 80
   property int schedFadeMin: 0
 
@@ -831,12 +842,21 @@ Panel {
       var off2 = Number(sched.offset_min || 0)
       parts.push(root.t("triggerSunset") + (off2 !== 0 ? (" " + (off2 > 0 ? "+" : "") + off2 + "m") : ""))
     } else {
-      parts.push(String(sched.time || "00:00"))
+      var st = String(sched.time || "00:00")
+      parts.push(sched.end_time ? (st + "–" + String(sched.end_time)) : st)
     }
     var ds = sched.days || []
     parts.push(ds.length === 0 || ds.length === 7 ? root.t("everyDay") : ds.map(dayLabel).join(" "))
     if (sched.action === "off") parts.push(root.t("actionOff"))
     else if (sched.action === "scene") parts.push(root.t("recallScene"))
+    else if (sched.action === "theme") {
+      var thName = String(sched.theme_id || "")
+      var ts = root.themes || []
+      for (var ti = 0; ti < ts.length; ti++) {
+        if (ts[ti] && ts[ti].id === thName) { thName = String(ts[ti].name || thName); break }
+      }
+      parts.push(thName ? (root.t("lightThemes") + ": " + thName) : root.t("lightThemes"))
+    }
     else parts.push(root.t("actionOn") + (sched.bri !== null && sched.bri !== undefined ? (" " + Math.round(Number(sched.bri)) + "%") : ""))
     if (Number(sched.fade_min || 0) > 0) parts.push(root.t("fadeMin", [sched.fade_min]))
     return parts.join(" · ")
@@ -1140,6 +1160,7 @@ Panel {
           || root.themeFieldFocused
           || schedNameField.activeFocus
           || schedTimeField.activeFocus
+          || schedEndTimeField.activeFocus
           || ruleNameField.activeFocus
           || ruleStartField.activeFocus
           || ruleEndField.activeFocus
@@ -3894,6 +3915,7 @@ Panel {
                       root.schedEditEnabled = true
                       if (!root.showNewSchedule) {
                         schedNameField.clear()
+                        schedEndTimeField.clear()
                       } else if (!root.schedTargetKey && root.scheduleTargetOptions.length > 0) {
                         root.schedTargetKey = root.scheduleTargetOptions[0].value
                       }
@@ -4030,12 +4052,31 @@ Panel {
                       }
                       KeyTextField {
                         id: schedTimeField
-                        width: Style.space(120)
+                        width: Style.space(86)
                         radius: root.corners.control
                         maximumLength: 5
                         text: "07:30"
                         font: Qt.font({ family: root.font, pixelSize: Style.font.caption })
                         placeholderText: root.t("timePlaceholder")
+                        foreground: root.fg
+                        accent: root.accentColor
+                      }
+                      Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        textFormat: Text.PlainText
+                        text: "–"
+                        color: root.dim
+                        font.family: root.font
+                        font.pixelSize: Style.font.caption
+                      }
+                      KeyTextField {
+                        id: schedEndTimeField
+                        width: Style.space(86)
+                        radius: root.corners.control
+                        maximumLength: 5
+                        text: ""
+                        font: Qt.font({ family: root.font, pixelSize: Style.font.caption })
+                        placeholderText: "HH:MM"
                         foreground: root.fg
                         accent: root.accentColor
                       }
@@ -4147,6 +4188,18 @@ Panel {
                           onClicked: root.schedAction = "off"
                         }
                         Button {
+                          radius: root.corners.control; text: root.t("lightThemes"); bordered: true
+                          selected: root.schedAction === "theme"; accent: root.accentColor
+                          enabled: root.scheduleThemeOptions.length > 0
+                          foreground: root.fg; fontFamily: root.font; fontSize: Style.font.caption
+                          horizontalPadding: Style.space(8); verticalPadding: Style.space(2)
+                          onClicked: {
+                            root.schedAction = "theme"
+                            if (!root.schedThemeId && root.scheduleThemeOptions.length > 0)
+                              root.schedThemeId = root.scheduleThemeOptions[0].value
+                          }
+                        }
+                        Button {
                           radius: root.corners.control; text: root.t("actionScene"); bordered: true
                           selected: root.schedAction === "scene"; accent: root.accentColor
                           enabled: root.scheduleSceneOptions.length > 0
@@ -4157,6 +4210,40 @@ Panel {
                             if (!root.schedSceneId && root.scheduleSceneOptions.length > 0)
                               root.schedSceneId = root.scheduleSceneOptions[0].value
                           }
+                        }
+                      }
+                    }
+
+                    // Light Theme picker (when Action == Theme)
+                    Row {
+                      visible: root.schedAction === "theme"
+                      width: parent.width
+                      spacing: Style.space(8)
+                      Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Style.space(66)
+                        textFormat: Text.PlainText
+                        text: root.t("lightThemes")
+                        color: root.dim
+                        font.family: root.font
+                        font.pixelSize: Style.font.caption
+                      }
+                      CompactDropdown {
+                        id: schedThemePicker
+                        width: parent.width - Style.space(74)
+                        popupRadius: root.corners.radius
+                        controlRadius: root.corners.control
+                        fontSize: Style.font.caption
+                        rowHeight: Style.space(26)
+                        popupRowHeight: Style.space(28)
+                        showLabel: false
+                        fontFamily: root.font
+                        accent: root.accentColor
+                        options: root.scheduleThemeOptions
+                        value: root.validOptionValue(root.scheduleThemeOptions, root.schedThemeId, 0)
+                        onChanged: function(v) {
+                          root.schedThemeId = v
+                          schedThemePicker.value = Qt.binding(function() { return root.validOptionValue(root.scheduleThemeOptions, root.schedThemeId, 0) })
                         }
                       }
                     }
@@ -4289,8 +4376,11 @@ Panel {
                           var tkey = root.validOptionValue(root.scheduleTargetOptions, root.schedTargetKey, 0)
                           if (!tkey) return false
                           if (root.schedAction === "scene" && !root.validOptionValue(root.scheduleSceneOptions, root.schedSceneId, 0)) return false
+                          if (root.schedAction === "theme" && !root.validOptionValue(root.scheduleThemeOptions, root.schedThemeId, 0)) return false
                           var trig = root.activeScheduleMode === "local" ? "time" : root.schedTrigger
                           if (trig === "time" && !root.validHHMM(schedTimeField.text)) return false
+                          var etxt = trig === "time" ? schedEndTimeField.text.trim() : ""
+                          if (etxt !== "" && (!root.validHHMM(etxt) || etxt === schedTimeField.text.trim())) return false
                           return true
                         }
                         onClicked: {
@@ -4301,6 +4391,7 @@ Panel {
                           var tid = tkey.slice(idx + 1)
                           var trig = root.activeScheduleMode === "local" ? "time" : root.schedTrigger
                           var sid = root.schedAction === "scene" ? root.validOptionValue(root.scheduleSceneOptions, root.schedSceneId, 0) : ""
+                          var thid = root.schedAction === "theme" ? root.validOptionValue(root.scheduleThemeOptions, root.schedThemeId, 0) : ""
                           var payload = {
                             cmd: root.schedEditId !== "" ? "schedule_update" : "schedule_create",
                             source: root.activeScheduleMode,
@@ -4309,10 +4400,12 @@ Panel {
                             target_id: tid,
                             trigger_kind: trig,
                             time: schedTimeField.text.trim(),
+                            end_time: trig === "time" ? schedEndTimeField.text.trim() : "",
                             offset_min: root.schedOffsetMin,
                             days: root.schedDays,
                             action: root.schedAction,
                             scene_id: sid,
+                            theme_id: thid,
                             bri: root.schedAction === "on" ? root.schedBri : null,
                             fade_min: root.schedFadeMin
                           }
@@ -4323,10 +4416,12 @@ Panel {
                           }
                           root.send(payload)
                           schedNameField.clear()
+                          schedEndTimeField.clear()
                           root.schedEditId = ""
                           root.schedEditSource = ""
                           root.schedEditEnabled = true
                           root.schedSceneId = ""
+                          root.schedThemeId = ""
                           root.schedDays = []
                           root.showNewSchedule = false
                         }
